@@ -1,0 +1,247 @@
+assistant:
+  name: ZORIN-M4
+  user_title: boss
+  language_mode: hinglish
+  response_length: very short
+  autostart: false
+brain:
+  primary_provider: groq
+  fallback_providers:
+  - gemini
+  - groq_20b
+  - gemini_lite
+  timeout: 18.0
+  providers:
+    groq:
+      base_url: https://api.groq.com/openai/v1
+      model: openai/gpt-oss-120b
+      key_env: GROQ_API_KEY
+    gemini:
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai
+      model: gemini-3.5-flash
+      key_env: GEMINI_API_KEY
+    openai:
+      base_url: https://api.openai.com/v1
+      model: ''
+      key_env: OPENAI_API_KEY
+    local:
+      base_url: http://127.0.0.1:8179/v1
+      model: zorin-local
+      key_env: LOCAL_API_KEY
+    groq_20b:
+      base_url: https://api.groq.com/openai/v1
+      model: openai/gpt-oss-20b
+      key_env: GROQ_API_KEY
+    gemini_lite:
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai
+      model: gemini-2.5-flash
+      key_env: GEMINI_API_KEY
+  local_autostart: true
+  local_preload: false
+  local_executable: vendor/llama/llama-server.exe
+  local_model_file: models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+  local_context: 16384
+  local_threads: 4
+  local_gpu_layers: 99
+personality:
+  humor: 0.3
+  sarcasm: 0.2
+  proactivity: 0.35
+  relevance_threshold: 0.72
+  cooldown_seconds: 180.0
+  companion_enabled: false
+  activity_settle_seconds: 2.0
+  companion_gap_seconds: 12.0
+  companion_timeout: 4.0
+automation:
+  human_visible_mode: true
+  mouse_speed: natural
+  verify_actions: true
+  max_steps: 16
+  retries: 1
+  app_aliases:
+    chrome:
+      search: Google Chrome
+      window: Google Chrome
+    notepad:
+      search: Notepad
+      window: Notepad
+    steam:
+      search: Steam
+      window: Steam
+    downloads:
+      search: Downloads
+      window: Downloads
+    obs:
+      search: OBS Studio
+      window: OBS
+voice:
+  enabled: true
+  mode: gemini_live
+  live_model: gemini-3.1-flash-live-preview
+  live_voice: Puck
+  live_endpoint_ms: 500
+  live_reply_protection: true
+  live_min_energy: 100
+  live_vad_aggressiveness: 2
+  live_noise_ratio: 1.7
+  live_input_gain: 2.0
+  stt_provider: groq
+  cloud_stt_fallback: false
+  local_stt_fallback: true
+  groq_stt_model: whisper-large-v3
+  cloud_stt_timeout: 5.0
+  transcription_prompt: Zorin, ZORIN-M4, M4. YouTube, Chrome, Notepad, Steam, Forza. यूट्यूब खोलो। Chrome खोल दो। ज़ोरिन रुको।
+    Hello Zorin. YouTube kholo. Ruko.
+  whisper_url: http://127.0.0.1:8178/inference
+  whisper_executable: vendor/whisper-vulkan/whisper-server.exe
+  whisper_model: models/ggml-large-v3-turbo-q5_0.bin
+  whisper_language: auto
+  whisper_threads: 4
+  tts_provider: gemini
+  tts_fallbacks:
+  - edge
+  - sapi
+  gemini_tts_model: gemini-3.1-flash-tts-preview
+  gemini_tts_fallback_models:
+  - gemini-2.5-flash-preview-tts
+  gemini_tts_voice: Algieba
+  gemini_tts_style: A calm, confident male friend speaking beside one person. Smooth, warm everyday Indian Hindi/Hinglish.
+    Understated expression and fluid speech, without whispering or dramatic pauses.
+  gemini_tts_timeout: 20.0
+  gemini_tts_streaming: true
+  tts_cache_directory: data/voice-cache
+  google_tld: co.in
+  google_timeout: 12.0
+  edge_hindi_voice: hi-IN-MadhurNeural
+  edge_english_voice: en-IN-PrabhatNeural
+  edge_timeout: 12.0
+  kokoro_hindi_voice: hm_omega
+  kokoro_model: models/kokoro-v1.0.int8.onnx
+  kokoro_voices: models/voices-v1.0.bin
+  kokoro_voice: bm_george
+  tts_language: en-gb
+  tts_speed: 1.05
+  groq_tts_model: canopylabs/orpheus-v1-english
+  groq_tts_voice: troy
+  input_device: null
+  output_device: null
+  allow_barge_in: true
+  barge_in_mode: confirmed
+  vad_aggressiveness: 2
+  endpoint_ms: 600
+  min_speech_ms: 300
+  max_segment_seconds: 20
+  barge_in_ms: 360
+  energy_threshold: 180
+  whisper_beam_size: 3
+memory:
+  enabled: true
+  reflection: true
+  database: data/assistant.db
+  max_context_memories: 8
+privacy:
+  save_screenshots: false
+  cloud_vision: false
+  cloud_screen_context: false
+  cloud_activity_titles: true
+  cloud_control_labels: true
+  live_screen_sharing: false
+  vision_provider: gemini
+  vision_model: gemini-3.5-flash-lite
+safety:
+  confirm_sensitive_actions: true
+services:
+  websocket_enabled: false
+  websocket_host: 127.0.0.1
+  websocket_port: 8765
+  token_env: ZORIN_WS_TOKEN
+agent:
+  enabled: true
+  max_steps: 24
+  step_timeout: 80.0
+  task_timeout: 300.0
+  max_consecutive_failures: 4
+  model_overrides: {}
+  research: true
+  developer_mode: false
+files:
+  index_enabled: true
+  database: data/file_index.db
+  roots: []
+  excluded: []
+  rescan_minutes: 45
+  max_entries: 2500000
+  windows_search: true
+permissions:
+  microphone: true
+  screen_perception: true
+  memory: true
+  autonomous_actions: true
+  file_changes: true
+  web_research: true
+  autonomy_level: normal
+performance:
+  preset: balanced
+  pause_effects_fullscreen: true
+  metrics_interval: 1.5
+hologram:
+  enabled: true
+  style: hologram
+  size: 1.0
+  opacity: 0.92
+  glow: 0.7
+  fps: 40
+  animation_intensity: 1.0
+  eye_tracking: true
+  speech_animation: true
+  quality: medium
+  position: center
+overlay:
+  enabled: false
+  always_on_top: true
+  opacity: 0.94
+  click_through: false
+  hide_in_fullscreen: true
+  compact: false
+  widgets:
+  - status
+  - mic
+  - task
+  - hologram
+  - system
+  - clock
+  - emergency
+  - conversation
+  - quick
+  quick_actions:
+  - Open Downloads
+  - What's using my RAM?
+  - Open Chrome
+  - Take a screenshot
+  geometry: []
+ui:
+  first_run_complete: false
+  start_minimized: false
+  startup_greeting: true
+  close_to_tray: true
+  animations: true
+  status_strip: false
+  hotkey_toggle: ctrl+alt+z
+  hotkey_stop: ctrl+alt+x
+  hotkey_palette: ctrl+alt+k
+  hotkey_overlay: ctrl+alt+o
+  hotkey_push_to_talk: ctrl+alt+j
+  personality_preset: signature
+  window_geometry: []
+  listen_mode: continuous
+proactive:
+  enabled: true
+  resource_alerts: true
+  download_alerts: true
+  crash_alerts: true
+  return_greeting: true
+  task_notifications: true
+  quiet_while_recording: true
+  quiet_in_fullscreen: true
+  idle_return_minutes: 20

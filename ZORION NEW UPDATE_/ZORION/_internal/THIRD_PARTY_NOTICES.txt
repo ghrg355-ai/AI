@@ -1,0 +1,26 @@
+ZORION M4 includes the following third-party software. Each is the property of its
+respective authors and is used under the license named below.
+
+Qt for Python (PySide6) and Qt 6 ........ LGPL-3.0. Qt libraries ship as separate,
+                                          replaceable DLLs in the install folder.
+                                          Source: https://download.qt.io / https://code.qt.io
+Python 3.12 ............................. PSF License
+NumPy ................................... BSD-3-Clause
+pydantic / pydantic-core ................ MIT
+PyYAML .................................. MIT
+python-dotenv ........................... BSD-3-Clause
+httpx / httpcore ........................ BSD-3-Clause
+websockets .............................. BSD-3-Clause
+sounddevice / PortAudio ................. MIT
+soundfile / libsndfile .................. BSD-3-Clause / LGPL-2.1
+webrtcvad-wheels ........................ MIT (WebRTC: BSD-3-Clause)
+uiautomation ............................ Apache-2.0
+comtypes ................................ MIT
+pycaw ................................... MIT
+psutil .................................. BSD-3-Clause
+Pillow .................................. MIT-CMU (HPND)
+edge-tts ................................ LGPL-3.0
+gTTS .................................... MIT
+
+Cloud services (Google Gemini, Groq, OpenAI) are used only with API keys that each user
+provides; their own terms of service apply to that use.
