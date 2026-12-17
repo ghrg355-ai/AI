@@ -14,6 +14,41 @@
 
 **Status:** These are proposed additions, not features already built or tested.
 
+## Full requirements: 19 capabilities
+
+This is the MYRAA product scope. Keep MYRAA as the base application, use ZORION as the visual reference, and use ALTREX as a reference for coding and verification. The acceptance checks below are targets, not claims that the features are already built or verified.
+
+| # | Capability | How it should work | Acceptance check |
+|---|---|---|---|
+| 1 | Chat | The admin can type in Bengali or English, switch personas and reopen earlier conversations. | A real model answers both languages; a restart preserves the right conversation. |
+| 2 | Voice communication | The admin can talk and hear a reply, interrupt playback, or switch back to text. | Verify with a real microphone and speakers; Stop closes the active audio session. |
+| 3 | Research and development | Research topics, GitHub projects and markets; return dated sources, comparisons and a suggested next step. | Source links open and support the claims; opinions are marked separately from evidence. |
+| 4 | Coding | Plan a change, work in a project copy, show the diff, run known project checks and offer undo. | Original files stay unchanged; failed checks are shown honestly; rollback restores the checkpoint. |
+| 5 | Create skills | Turn a repeated workflow into a reusable, versioned skill with inputs, allowed tools and expected outputs. | A sample task passes in isolation; the skill remains inactive until approved. |
+| 6 | Update skills | Propose a new version, show what changed and test it against the old workflow. | Existing examples still work, and the previous version can be restored. |
+| 7 | Create and use agents | Create a specialist for a bounded job, such as research, and pass it only the files and tools it needs. | A worker returns its result to the assigned task and stops when the job or time limit ends. |
+| 8 | Update agents | Version each agent’s instructions, tools and limits. Keep permission changes separate from ordinary edits. | The admin can review the change and revoke access; queued tasks cannot start with revoked permissions. |
+| 9 | Male and Female modes | Give each persona distinct voice and conversation styles, with selectable expressive tones such as warm, calm or energetic. These simulate expression, not real emotions. | Switching persona changes voice/style without mixing private history. |
+| 10 | One admin communication hub | Use one admin inbox with named recipients. Separate histories by default, with an admin-controlled shared mode. | Admin can see the timeline; neither persona receives the other’s private context unless sharing is enabled for it. |
+| 11 | Update one another | Let the personas send a task summary or request a second opinion in an approved shared space. Show who sent what; limit the exchange so it cannot loop. | A shared handoff reaches the intended persona; private memories and secrets are not included. |
+| 12 | Camera and microphone | Let the admin select a device, preview the camera and allow or revoke each input independently. | Denied access does not start capture; indicators show active devices; Stop turns them off. |
+| 13 | Screen share and screenshots | Share one chosen window or take a screenshot on demand. Show which window is shared and provide preview before sending. | Unshared windows are not captured; stopping the session ends capture. |
+| 14 | See, hear, analyze and guide | Explain what is visible or audible in the authorized input and guide the admin step by step. Viewing, recording and computer control remain separate permissions. | MYRAA can guide a real demo task without clicking or typing unless that action is separately allowed. |
+| 15 | Script-to-video and image generation | Turn a script into a storyboard, narration, background music and video; provide a separate image generator. Keep scenes editable and preview assets before export. | A test script exports a playable video with synchronized voice and music; an image exports separately. Use licensed or approved assets. |
+| 16 | API fallback when the server is unavailable | Detect when the local model is unavailable and offer an approved API route. Show which provider answered; keep sensitive inputs local unless explicitly allowed. | Simulate an outage with fallback off and on; verify no silent upload. |
+| 17 | Multiple API providers | Support multiple configured providers through the existing model layer. Store keys securely and set per-provider capabilities, timeouts and spending limits. | Switch between two configured providers without exposing keys; failures and quota limits are clear. |
+| 18 | Adapt GitHub links into skills | Inspect the repository, identify the useful capability, check reuse rights and dependencies, and propose a tested skill or adapter. A link alone is not permission to run its code. | A sample link produces a report and a candidate skill; nothing installs or executes automatically. |
+| 19 | Controlled self-update | MYRAA can identify a missing capability and propose an update. Test the new version separately, show the changes and ask the admin before activation. Keep a restore point and audit history. | Rejecting the update leaves the current app intact; accepting and later rolling back preserves settings and data. |
+
+### Build and verify in this order
+
+1. **Private baseline and UI shell:** verify existing chat, voice and character on Windows. Prototype the ZORION-inspired main window and compare it against source or screenshots before switching the default.
+2. **Conversation and personas:** complete Bengali and English chat and voice, persona selection, the single admin inbox and the shared/private toggle. Verify who can see what.
+3. **Research and coding:** add sourced research and the ALTREX-style project-copy workflow. Verify a clean diff, real test output and restore on a disposable project.
+4. **Device guidance:** add independently scoped camera, mic, screen and screenshot controls. Test permission denial and stopping each live input.
+5. **Routing and reusable work:** test local-to-approved-API fallback and two provider connections. Then add versioned skills, GitHub adaptation and bounded specialist agents. Use test data and keep new capabilities inactive until reviewed.
+6. **Media and updates:** finish image and video jobs with previews. Verify the reviewed-update process and rollback before enabling it on the main installation.
+
 ## What is in the private repository
 
 | Folder | What I verified in GitHub | Role |
