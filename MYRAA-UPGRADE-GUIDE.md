@@ -2,6 +2,18 @@
 
 **Start here:** Keep MYRAA as the Windows desktop app. Add one small, reviewable coding workflow from ALTREX first. Do not merge all three folders or replace voice, the 3D character, or existing settings.
 
+## Proposed features at a glance
+
+| Priority | Feature | What you’ll be able to do |
+|---|---|---|
+| Keep | MYRAA’s existing companion | Keep the 3D character, voice and permission-based screen sharing. |
+| 1 | Coding workspace inspired by ALTREX | Give a task in Bengali or English. Review the proposed file changes and have MYRAA test them in a copy, without touching your original project. |
+| 2 | Test report and one-click undo | See which checks passed, failed or didn’t run. Restore the checkpoint if you don’t want the change. |
+| 3 | Local-first model switching | Use Ollama for text when available. If it’s unavailable, use only an API you’ve approved. See which provider and model answered. Private files are never sent as a silent fallback. |
+| Pending source review | One useful ZORION feature | Choose a feature MYRAA doesn’t already have once the editable ZORION source is verified. No specific feature is selected yet. |
+
+**Status:** These are proposed additions, not features already built or tested.
+
 ## What is in the private repository
 
 | Folder | What I verified in GitHub | Role |
