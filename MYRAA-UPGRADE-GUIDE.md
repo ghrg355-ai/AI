@@ -10,7 +10,7 @@
 | 1 | Coding workspace inspired by ALTREX | Give a task in Bengali or English. Review the proposed file changes and have MYRAA test them in a copy, without touching your original project. |
 | 2 | Test report and one-click undo | See which checks passed, failed or didn’t run. Restore the checkpoint if you don’t want the change. |
 | 3 | Local-first model switching | Use Ollama for text when available. If it’s unavailable, use only an API you’ve approved. See which provider and model answered. Private files are never sent as a silent fallback. |
-| Design track | ZORION-inspired interface | Give MYRAA a ZORION-style layout while keeping MYRAA’s own character, chat, voice, settings and permissions. The exact visual match requires a verified ZORION screen or editable UI source. |
+| Design track | Switchable interface modes | Keep MYRAA Classic as the default and let the admin switch to ZORION Style without changing personas, conversation or permissions. The exact visual match requires a verified ZORION screen or editable UI source. |
 
 **Status:** These are proposed additions, not features already built or tested.
 
@@ -85,6 +85,14 @@ Use **ZORION as the visual reference, MYRAA as the working app, and ALTREX as th
 
 **What is confirmed:** In the GitHub tree reviewed, I found ZORION icons and bundled runtime files, but no editable ZORION UI or screen reference that establishes its layout, colors and behavior. The screen map below is a **proposed MYRAA layout**, not a description of the ZORION design. Use your editable UI source or screenshots of ZORION’s home screen, chat and settings to match it accurately. Check reuse rights before copying any assets, fonts or code.
 
+### Interface mode switch
+
+Add **Settings → Appearance → Interface mode**, with **MYRAA Classic** and **ZORION Style**. Classic is the default on first launch; ZORION Style is optional. Apply the layout change without restarting and save the admin’s selection for the next launch. If ZORION Style fails to load, fall back to Classic without changing chat history or settings.
+
+**Interface mode and persona mood are separate.** Either layout works with the Male or Female persona and any expressive tone. Switching layouts must not change the selected persona, voice, mood, provider, chat draft or active task. Keep the microphone and screen-sharing state visible; switching modes must never start capture, hide Stop or grant a device permission. Mood alone does not switch the layout automatically.
+
+**Pass criteria:** Switch back and forth during a chat with an unsent draft, an active voice session and an open coding task. Verify the same state survives, controls remain usable, and the selected layout persists after restart. Check simulated layout failure returns to Classic. Show the ZORION option in the normal settings only after those checks pass.
+
 ### What the user sees
 
 | Area | Proposed layout and behavior | Connect it to |
@@ -97,9 +105,9 @@ Use **ZORION as the visual reference, MYRAA as the working app, and ALTREX as th
 ### How to implement it
 
 1. **Inventory ZORION’s screens.** Record navigation, panel sizes, fonts, colors, spacing and window behavior from verified source or screenshots. Note which pieces are styling, which are real controls, and which aren’t needed in MYRAA. Avoid guessing from icons.
-2. **Prototype the layout.** Start with the main window and chat on the private branch. Use `src/App.tsx` and `src/index.css` as review starting points. Keep the existing view available until the new layout passes testing.
+2. **Prototype the layout.** Start with the main window and chat on the private branch. Use `src/App.tsx` and `src/index.css` as review starting points. Keep MYRAA Classic permanently available; do not replace it when ZORION Style passes testing.
 3. **Connect real features one at a time.** Reuse MYRAA’s existing settings, model selector and character components. Wire chat first, then voice and screen controls, then the coding view. Keep unfinished sections out of the default interface rather than showing dead buttons.
-4. **Verify before switching the default.** Compare against the ZORION reference at compact and wide Windows sizes. Check keyboard navigation, focus and readable text at 100% and 125% display scaling. Test real chat, the character, start/stop microphone and start/stop screen sharing. Confirm no loss of existing settings or conversations, and verify the old layout can still be restored.
+4. **Verify before switching the default.** Compare against the ZORION reference at compact and wide Windows sizes. Check keyboard navigation, focus and readable text at 100% and 125% display scaling. Test real chat, the character, start/stop microphone and start/stop screen sharing. Confirm no loss of existing settings or conversations, and verify users can switch back to MYRAA Classic at any time.
 
 **First UI milestone:** a ZORION-inspired main window with MYRAA’s real chat and character working. The coding panel and model status follow when those features are verified.
 
