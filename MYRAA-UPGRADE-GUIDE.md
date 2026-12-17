@@ -10,7 +10,7 @@
 | 1 | Coding workspace inspired by ALTREX | Give a task in Bengali or English. Review the proposed file changes and have MYRAA test them in a copy, without touching your original project. |
 | 2 | Test report and one-click undo | See which checks passed, failed or didn’t run. Restore the checkpoint if you don’t want the change. |
 | 3 | Local-first model switching | Use Ollama for text when available. If it’s unavailable, use only an API you’ve approved. See which provider and model answered. Private files are never sent as a silent fallback. |
-| Pending source review | One useful ZORION feature | Choose a feature MYRAA doesn’t already have once the editable ZORION source is verified. No specific feature is selected yet. |
+| Design track | ZORION-inspired interface | Give MYRAA a ZORION-style layout while keeping MYRAA’s own character, chat, voice, settings and permissions. The exact visual match requires a verified ZORION screen or editable UI source. |
 
 **Status:** These are proposed additions, not features already built or tested.
 
@@ -42,9 +42,31 @@ This is a source review and implementation plan. No executable, live model, or i
 
 Reuse the existing MYRAA model adapters and API hub. Compare ALTREX’s provider service and consent tests before adding overlapping code. Introduce one local text route first, then one explicitly approved API fallback. Display the provider and model that answered. If local inference is unavailable, never silently send private text, code or screenshots to an external provider. Keep keys in the OS credential store or existing encrypted settings, not logs or source. Add timeouts and a spending cap. Test local success, local unavailable with cloud off, one approved fallback and a rejected cloud request. Keep Gemini Live voice on its existing path until a replacement is tested separately with real audio.
 
-## 4. Reuse ZORION after finding its editable source
+## 4. Add the ZORION interface to MYRAA
 
-Find the original app source folder or source ZIP, not just `_internal`. Confirm the app entry point, dependency manifest, build instructions and reuse rights. Compare the code and tests with MYRAA and select one feature MYRAA lacks. Port that feature behind a small adapter, disabled by default until it passes its own test. If only a packaged build is available, use design observations as reference and implement separately; do not import its bundled runtime into MYRAA.
+### What changes, and what stays the same
+
+Use **ZORION as the visual reference, MYRAA as the working app, and ALTREX as the reference for the coding workflow**. Recreate the relevant ZORION layout and interaction patterns in MYRAA’s existing React interface. Do not replace its Electron shell, 3D character renderer, voice pipeline, chat history, model settings or desktop permissions. This is a UI integration, not a merge with the ZORION runtime.
+
+**What is confirmed:** In the GitHub tree reviewed, I found ZORION icons and bundled runtime files, but no editable ZORION UI or screen reference that establishes its layout, colors and behavior. The screen map below is a **proposed MYRAA layout**, not a description of the ZORION design. Use your editable UI source or screenshots of ZORION’s home screen, chat and settings to match it accurately. Check reuse rights before copying any assets, fonts or code.
+
+### What the user sees
+
+| Area | Proposed layout and behavior | Connect it to |
+|---|---|---|
+| Main window | Keep the character visible beside the conversation on a wide window. On a narrow window, make the conversation full width and let the character collapse without stopping the session. | Existing MYRAA character and chat, not a second renderer or chat engine. |
+| Chat composer | One place to type in Bengali or English, attach a file or start the microphone. Show clear listening, thinking, replying and disconnected states. Keep Stop reachable whenever the mic or screen is active. | Existing chat and permission controls. |
+| Coding workspace | Select a project copy, give a task, and see the plan and proposed changes. After approval, run the project’s checks and show results with a restore option. | The ALTREX-inspired workflow in Step 2. Hide or label the controls until they actually work. |
+| Settings and status | Keep provider/model selection, character settings and device permissions easy to find. Clearly show what model answered and whether the microphone or screen is active. | Existing MYRAA settings and model selection; add fallback status only when Step 3 is built. |
+
+### How to implement it
+
+1. **Inventory ZORION’s screens.** Record navigation, panel sizes, fonts, colors, spacing and window behavior from verified source or screenshots. Note which pieces are styling, which are real controls, and which aren’t needed in MYRAA. Avoid guessing from icons.
+2. **Prototype the layout.** Start with the main window and chat on the private branch. Use `src/App.tsx` and `src/index.css` as review starting points. Keep the existing view available until the new layout passes testing.
+3. **Connect real features one at a time.** Reuse MYRAA’s existing settings, model selector and character components. Wire chat first, then voice and screen controls, then the coding view. Keep unfinished sections out of the default interface rather than showing dead buttons.
+4. **Verify before switching the default.** Compare against the ZORION reference at compact and wide Windows sizes. Check keyboard navigation, focus and readable text at 100% and 125% display scaling. Test real chat, the character, start/stop microphone and start/stop screen sharing. Confirm no loss of existing settings or conversations, and verify the old layout can still be restored.
+
+**First UI milestone:** a ZORION-inspired main window with MYRAA’s real chat and character working. The coding panel and model status follow when those features are verified.
 
 ## 5. Extend in small releases
 
